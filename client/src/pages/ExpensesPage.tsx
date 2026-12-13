@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 function ExpensesPage() {
     const { id } = useParams();
@@ -7,6 +7,7 @@ function ExpensesPage() {
         <section>
             <h1>Expenses</h1>
             <p>Expenses of apartment number {id}</p>
+            <Link to={`/apartments/${id}/expenses/new`}>+ New expense</Link>
         </section>
     );
 }

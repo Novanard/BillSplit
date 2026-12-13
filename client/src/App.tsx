@@ -11,7 +11,7 @@ import BalancesPage from "./pages/BalancesPage";
 import ChoresPage from "./pages/ChoresPage";
 import ApartmentAdminPage from "./pages/ApartmentAdminPage";
 import InsightsPage from "./pages/InsightsPage";
-
+import ExpenseFormPage from "./pages/ExpenseFormPage";
 
 function App() {
     return (
@@ -29,6 +29,8 @@ function App() {
                 <Route path="/apartments/:id/chores" element={<ChoresPage />} />
                 <Route path="/apartments/:id/admin" element={<ApartmentAdminPage />} />
                 <Route path="/apartments/:id/insights" element={<InsightsPage />} />
+                <Route path="/apartments/:id/expenses/new" element={<ExpenseFormPage />} />
+                <Route path="/expenses/:expenseId/edit" element={<ExpenseFormPage />} />
 
                 <Route path="*" element={<NotFoundPage />} />
 
