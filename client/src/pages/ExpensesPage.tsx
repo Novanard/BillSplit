@@ -6,8 +6,10 @@ function ExpensesPage() {
     return (
         <section>
             <h1>Expenses</h1>
-            <p>Expenses of apartment number {id}</p>
-            <Link to={`/apartments/${id}/expenses/new`}>+ New expense</Link>
+            <p className="muted">Expenses of apartment number {id}</p>
+            <Link className="button" to={`/apartments/${id}/expenses/new`}>
+                + New expense
+            </Link>
         </section>
     );
 }
