@@ -1,3 +1,5 @@
+import { findZeroSumGroups } from "./groups.js";
+
 export function settleGreedy(balances){
     const people = Object.entries(balances).map(([id,balance])=>({
         id: Number(id),
@@ -35,4 +37,26 @@ function findLargestCreditor(people){
         }
     }
     return largest;
+}
+
+export function settleOptimal(balances) {
+    const people = Object.entries(balances)
+        .map(([id, balance]) => ({ id: Number(id), balance }))
+        .filter((person) => person.balance !== 0);
+
+    if (people.length > 15) {
+        return settleGreedy(balances);
+    }
+
+    const transfers = [];
+
+    for (const group of findZeroSumGroups(people)) {
+        const groupBalances = {};
+        for (const person of group) {
+            groupBalances[person.id] = person.balance;
+        }
+        transfers.push(...settleGreedy(groupBalances));
+    }
+
+    return transfers;
 }
