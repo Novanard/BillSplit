@@ -14,8 +14,8 @@ export function validateRegister({ name, email, password }) {
   if (!isValidEmail(email)) {
     errors.push("Email is not valid");
   }
-  if (typeof password !== "string" || password.length < 8) {
-    errors.push("Password must be at least 8 characters");
+  if (typeof password !== "string" || password.length < 8 || !/\d/.test(password)) {
+    errors.push("Password must be at least 8 characters and include a number");
   }
 
   return errors;
