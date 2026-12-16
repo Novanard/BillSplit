@@ -1,10 +1,5 @@
-function LoginPage() {
-    return (
-        <section>
-            <h1>Login</h1>
-            <p>The login form will be here.</p>
-        </section>
-    );
-}
+import AuthForm from "../auth/AuthForm";
 
-export default LoginPage;
+export default function LoginPage() {
+    return <AuthForm mode="login" />;
+}

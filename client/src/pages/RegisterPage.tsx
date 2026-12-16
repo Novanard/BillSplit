@@ -1,9 +1,5 @@
-function RegisterPage(){
-    return(
-        <section>
-            <h1>Register</h1>
-            <p>The registration form will be here.</p>
-        </section>
-    );
+import AuthForm from "../auth/AuthForm";
+
+export default function RegisterPage() {
+    return <AuthForm mode="register" />;
 }
-export default RegisterPage;

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import LoginPage from "./pages/LoginPage";
 import DashboardPage from "./pages/DashboardPage";
 import RegisterPage from "./pages/RegisterPage";
@@ -14,17 +14,27 @@ import ApartmentAdminPage from "./pages/ApartmentAdminPage";
 import InsightsPage from "./pages/InsightsPage";
 import ExpenseFormPage from "./pages/ExpenseFormPage";
 
+function PageLayout() {
+    return (
+        <>
+            <Navbar />
+            <main className="container">
+                <Outlet />
+            </main>
+        </>
+    );
+}
+
 function App() {
     return (
         <BrowserRouter>
             <AuthProvider>
-                <Navbar />
-                <main className="container">
-                    <Routes>
-                        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                        <Route path="/login" element={<LoginPage />} />
+                <Routes>
+                    <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                    <Route path="/login" element={<LoginPage />} />
+                    <Route path="/register" element={<RegisterPage />} />
+                    <Route element={<PageLayout />}>
                         <Route path="/dashboard" element={<DashboardPage />} />
-                        <Route path="/register" element={<RegisterPage />} />
                         <Route path="/apartments/:id/expenses" element={<ExpensesPage />} />
                         <Route path="/expenses/:expenseId" element={<ExpenseDetailsPage />} />
                         <Route path="/profile" element={<ProfilePage />} />
@@ -37,8 +47,8 @@ function App() {
 
                         <Route path="*" element={<NotFoundPage />} />
 
-                    </Routes>
-                </main>
+                    </Route>
+                </Routes>
             </AuthProvider>
         </BrowserRouter>
     );
